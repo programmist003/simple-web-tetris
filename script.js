@@ -192,6 +192,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Преобразуем ключ в нижний регистр для унификации
         const key = event.key.toLowerCase();
+
+        // Отладочный вывод для проверки нажатых клавиш
+        console.log('Key pressed:', key);
+
         switch (key) {
             case 'arrowleft':
             case 'a':
@@ -254,9 +258,14 @@ const toggleTheme = () => {
     applyTheme(dark);
 };
 
-// Инициализируем тему
-applyTheme(false);
+// Инициализируем тему в зависимости от настроек устройства
+const initTheme = () => {
+    const prefersDarkScheme = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    applyTheme(prefersDarkScheme);
+};
 
+// Инициализируем тему
+initTheme();
 // Обработчик события для кнопки переключения темы
 themeToggle.addEventListener('click', toggleTheme);
 
