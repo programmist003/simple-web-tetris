@@ -105,8 +105,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 if (
                     piece.shape[row][col] !== 0 &&
                     (board[piece.y + row] === undefined ||
-                     board[piece.y + row][piece.x + col] === undefined ||
-                     board[piece.y + row][piece.x + col] !== 0)
+                        board[piece.y + row][piece.x + col] === undefined ||
+                        board[piece.y + row][piece.x + col] !== 0)
                 ) {
                     return true;
                 }
@@ -190,26 +190,32 @@ document.addEventListener('DOMContentLoaded', () => {
     document.addEventListener('keydown', (event) => {
         if (gameOver) return;
 
-        switch (event.key) {
-            case 'ArrowLeft':
+        // Преобразуем ключ в нижний регистр для унификации
+        const key = event.key.toLowerCase();
+        switch (key) {
+            case 'arrowleft':
+            case 'a':
                 piece.x--;
                 if (collision()) {
                     piece.x++;
                 }
                 break;
-            case 'ArrowRight':
+            case 'arrowright':
+            case 'd':
                 piece.x++;
                 if (collision()) {
                     piece.x--;
                 }
                 break;
-            case 'ArrowDown':
+            case 'arrowdown':
+            case 's':
                 piece.y++;
                 if (collision()) {
                     piece.y--;
                 }
                 break;
-            case 'ArrowUp':
+            case 'arrowup':
+            case 'w':
                 rotatePiece();
                 break;
         }
@@ -221,3 +227,36 @@ document.addEventListener('DOMContentLoaded', () => {
     // Запуск игры
     setInterval(gameLoop, 500 / level);
 });
+
+// Переключение темы
+const themeToggle = document.getElementById('theme-toggle');
+const body = document.body;
+
+// Проверяем текущую тему
+const isDarkTheme = () => {
+    return body.classList.contains('dark-theme');
+};
+
+// Применяем тему
+const applyTheme = (dark) => {
+    if (dark) {
+        body.classList.add('dark-theme');
+        themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+    } else {
+        body.classList.remove('dark-theme');
+        themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
+    }
+};
+
+// Переключаем тему
+const toggleTheme = () => {
+    const dark = !isDarkTheme();
+    applyTheme(dark);
+};
+
+// Инициализируем тему
+applyTheme(false);
+
+// Обработчик события для кнопки переключения темы
+themeToggle.addEventListener('click', toggleTheme);
+
